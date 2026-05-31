@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>welcome to prepact - Sign Up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="signup_style.css">
+</head>
+
+<body>
+
+    <div class="split-container">
+        <main class="content-left">
+
+            <div class="welcome-header">
+                <h1 class="welcome-title">Welcome to <span class="logo-text">prepract</span></h1>
+                <div class="logo-badge">
+                    <div class="badge-lines">
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                    </div>
+                    <div class="badge-tail"></div>
+                </div>
+            </div>
+            
+            <p class="subtitle">We are Presentation assistant for you .</p>
+
+            <form class="signup-form">
+
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+
+                <div class="input-group email-wrapper">
+                    <i class="fa-regular fa-envelope email-icon"></i>
+                    <input type="email" id="email" placeholder="Email" required>
+                </div>
+
+                <div class="input-group birthday-wrapper">
+                    <span class="birthday-label">BirthDate -</span>
+                    <input type="date" id="birthDate" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                    <i class="fa-regular fa-eye-slash toggle-password" id="togglePassword"></i>
+                </div>
+
+                <div class="input-group confirm-wrapper">
+                    <input type="password" id="confirmPassword" placeholder="Confirm - Password" required>
+                    <i class="fa-regular fa-eye-slash toggle-password" id="toggleConfirmPassword"></i>
+                </div>
+
+                <div class="form-group">
+                    <select id="roleSelect" class="select-personality" name="role_id" required>
+                        <option value="">-- กรุณาเลือกตำแหน่ง --</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-signup-submit">Sign Up</button>
+            </form>
+
+            <p class="login-footer">Already have an account ? <a href="login.html">Log in</a></p>
+
+        </main>
+
+        <section class="content-right">
+            <img src="panwaspre.jpg" alt="Presentation Helper" class="bg-presentation-img">
+        </section>
+    </div>
+
+    <script src="signUp.js"></script>
+</body>
+
+</html>

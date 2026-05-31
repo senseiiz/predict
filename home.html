@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>prepract - Start Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="home-style.css">
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 class="history-title">ประวัติการใช้งาน</h3>
+        </div>
+        <div class="history-list" id="historyList">
+            <!-- ประวัติจะถูกโหลดจาก API ที่นี่ -->
+        </div>
+    </aside>
+
+    <div class="main-wrapper" id="mainWrapper">
+        
+        <header class="top-navbar">
+            <div class="menu-toggle-zone">
+                <button class="btn-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+            
+            <a href="profile.html" class="user-profile">
+                <span id="displayUsername" class="user-name" >USER</span>
+                <i class="fa-regular fa-circle-user user-avatar"></i>
+            </a>
+        </header>
+
+        <main class="center-content">
+            <div class="logo-container">
+                <span class="logo-text">prepract</span>
+                <div class="logo-badge">
+                    <div class="badge-lines">
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                    </div>
+                    <div class="badge-tail"></div>
+                </div>
+            </div>
+
+            <button class="btn-start" onclick="window.location.href='level.html'">START</button>
+        </main>
+        
+    </div>
+
+    <script src="home.js"></script>
+</body>
+</html>

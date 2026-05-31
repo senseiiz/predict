@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>prepract - User Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="profile-style.css">
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 class="history-title">ประวัติการใช้งาน</h3>
+        </div>
+        <div class="history-list">
+            <a href="#" class="history-item"><i class="fa-regular fa-comment"></i> การนำเสนอวิจัย AI</a>
+            <a href="#" class="history-item"><i class="fa-regular fa-comment"></i> เทคนิคการพูดต่อหน้าชุมชน</a>
+            <a href="#" class="history-item"><i class="fa-regular fa-comment"></i> ซ้อมพรีเซนต์งานกลุ่ม</a>
+        </div>
+    </aside>
+
+    <div class="main-wrapper" id="mainWrapper">
+        
+        <header class="top-navbar">
+            <div class="menu-toggle-zone">
+                <button class="btn-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="logo-mini">
+                <span class="logo-text">prepract</span>
+                <div class="logo-badge">
+                    <div class="badge-lines">
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                    </div>
+                    <div class="badge-tail"></div>
+                </div>
+            </div>
+            
+            <div class="settings-zone">
+                <button type="button" class="btn-settings"><i class="fa-solid fa-gear"></i></button>
+            </div>
+        </header>
+
+        <main class="profile-content-zone">
+            <div class="profile-container">
+                
+                <div class="profile-avatar-block">
+                    <div class="avatar-circle">
+                        <i class="fa-solid fa-circle-user"></i>
+                    </div>
+                    <h2 id="profileUsernameTitle" class="profile-username-title">Username</h2>
+                </div>
+
+                <div class="info-list-card">
+                    
+                    <div class="info-row">
+                        <div class="info-label-group">
+                            <i class="fa-regular fa-user row-icon"></i>
+                            <span class="row-label">Username</span>
+                        </div>
+                        <span id="fieldUsername" class="user-name">-</span>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-label-group">
+                            <i class="fa-solid fa-graduation-cap row-icon"></i>
+                            <span class="row-label">Role</span>
+                        </div>
+                        <span id="fieldRole" class="row-value val-blue">-</span>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-label-group">
+                            <i class="fa-regular fa-calendar row-icon"></i>
+                            <span class="row-label">Birthdate</span>
+                        </div>
+                        <span id="fieldBirthdate" class="row-value val-blue">-</span>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-label-group">
+                            <i class="fa-regular fa-envelope row-icon"></i>
+                            <span class="row-label">Email</span>
+                        </div>
+                        <span id="fieldEmail" class="row-value val-blue">-</span>
+                    </div>
+
+                    <a href="#" class="info-row clickable-row" id="rowChangePassword">
+                        <div class="info-label-group">
+                            <i class="fa-solid fa-lock row-icon icon-blue"></i>
+                            <span class="row-label label-blue">Change password</span>
+                        </div>
+                        <i class="fa-solid fa-angle-right arrow-icon icon-blue"></i>
+                    </a>
+
+                    <div class="info-row clickable-row" id="rowLogout">
+                        <div class="info-label-group">
+                            <i class="fa-solid fa-arrow-right-from-bracket row-icon icon-red"></i>
+                            <span class="row-label label-red">Logout</span>
+                        </div>
+                        <i class="fa-solid fa-angle-right arrow-icon icon-red"></i>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+        
+    </div>
+
+    <script src="profile.js"></script>
+</body>
+</html>

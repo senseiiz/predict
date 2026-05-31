@@ -1,0 +1,430 @@
+/* ==========================================================================
+   1. Reset & Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #333333;
+    min-height: 100vh;
+    padding: 40px 60px; /* ระยะห่างจากขอบจอคอมพิวเตอร์ */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ==========================================================================
+   2. Header Navigation & Logo Design (โลโก้แบบเอียงเป๊ะๆ)
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 100%; /* ขยายเต็มความกว้างหน้าจอ */
+    margin-bottom: 120px;
+}
+
+/* Container หลักของโลโก้ */
+.logo {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    user-select: none;
+}
+
+/* ตัวอักษร prepract */
+.logo-text {
+    font-size: 60px;
+    font-weight: 800;
+    color: #3b7ddd;
+    letter-spacing: -1.5px;
+    line-height: 1;
+}
+
+/* ตัวกล่องข้อความสีน้ำเงิน (บิดมุมให้เอียงตามแบบ) */
+.logo-badge {
+    position: relative;
+    width: 32px;
+    height: 24px;
+    background-color: #3b7ddd;
+    border-radius: 5px;
+    margin-left: 2px;
+    margin-top: -6px; 
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15);
+    
+    /* สั่งให้กล่องบิดเฉียงขึ้นทางขวาเพื่อให้ตรงตามแบบ */
+    transform: skew(-8deg) rotate(4deg); 
+}
+
+/* กลุ่มเส้นขีดขาวด้านในกล่อง */
+.badge-lines {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 5px 6px;
+}
+
+/* เส้นขีดสีขาวแต่ละเส้นภายในโลโก้ */
+.line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #ffffff;
+    border-radius: 1px;
+    opacity: 0.9;
+}
+
+/* ติ่งสามเหลี่ยมด้านล่างกล่องข้อความโลโก้ */
+.badge-tail {
+    position: absolute;
+    bottom: -5px;
+    left: 5px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 7px 7px 0;
+    border-color: transparent #3b7ddd transparent transparent;
+    filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.1));
+    
+    /* ปรับองศาติ่งให้รับกับการบิดของกล่องหลัก */
+    transform: rotate(-5deg); 
+}
+
+/* ปุ่มฝั่งขวาของ Navbar */
+.nav-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+.btn-login {
+    background: #f4f6fa;
+    color: #3b7ddd;
+    border: none;
+    padding: 10px 24px;
+    font-size: 30px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-signup {
+    background: #3b7ddd;
+    color: #ffffff;
+    border: none;
+    padding: 10px 24px;
+    font-size: 30px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   3. Main Content Layout (จัดโครงสร้างขยายเต็มจอ และล็อกไม่ให้รูปตกลงด้านล่าง)
+   ========================================================================== */
+.main-container-header {
+    width: 100%;
+    max-width: 100%; 
+    display: flex;
+    flex-direction: column;
+} 
+
+.main-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center; 
+    margin: 0;
+    padding: 20px; 
+}
+
+.presentation-img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.row-contact-image {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; 
+    gap: 30px; 
+    margin-bottom: 30px;
+}
+
+/* พาดหัวใหญ่กางเต็มพื้นที่ด้านบน */
+.main-title {
+    font-size: 85px;
+    font-weight: 800;
+    color: #2c3e50;
+    line-height: 1.15;
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+/* แถวเนื้อหาด้านล่าง: แบ่งบล็อกซ้าย-ขวาขนานกันอย่างถาวร */
+.content-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* แบ่งพื้นที่ 50/50 เท่ากันสองฝั่ง */
+    gap: 40px;
+    align-items: flex-start; /* จัดให้เนื้อหาทั้งสองฝั่งเริ่มในระนาบด้านบนเท่ากัน */
+    width: 100%;
+}
+
+/* ฝั่งซ้าย: กลุ่มข้อความรอง ปุ่ม และตัวการ์ตูน */
+.content-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.subtitle {
+    font-size: 70px;
+    font-weight: 700;
+    color: #70a1ff;
+    margin-bottom: 30px;
+}
+
+.btn-contact {
+    background: #3b7ddd;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    font-size: 35px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    text-transform: lowercase; /* ตัวพิมพ์เล็กทั้งหมดตามดีไซน์ */
+    margin-bottom: 50px;
+}
+
+/* ==========================================================================
+   4. Bottom Left Graphic (User + Speech Bubble)
+   ========================================================================== */
+.graphic-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 20px;
+}
+
+/* กล่องคำพูด "we did it" */
+.speech-bubble {
+    border: 3px solid #3b7ddd;
+    border-radius: 50px;
+    padding: 15px 40px;
+    position: relative;
+    margin-bottom: 20px;
+    margin-left: 100px;
+    margin-top: 300px;
+}
+
+.speech-bubble span {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333333;
+}
+
+/* ติ่งของกล่องคำพูดด้านล่าง (สร้างด้วย Border Triangle) */
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 25px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 15px 15px 0 0;
+    border-color: #3b7ddd transparent transparent transparent;
+}
+
+.speech-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 27px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 12px 12px 0 0;
+    border-color: #ffffff transparent transparent transparent;
+    z-index: 1;
+}
+
+/* กลุ่มไอคอนผู้ใช้และไมโครโฟน */
+.user-icon-container {
+    position: relative;
+    display: inline-block;
+    padding-left: 5px;
+}
+
+.user-icon {
+    font-size: 200px;
+    color: #3b7ddd;
+}
+
+.mic-icon {
+    font-size: 18px;
+    color: #3b7ddd;
+    position: absolute;
+    bottom: 5px;
+    right: -15px;
+}
+
+/* ==========================================================================
+   5. Right Content Column (ปรับแก้ขนาดรูปภาพให้เล็กลงพอดีและสมส่วน)
+   ========================================================================== */
+.content-right {
+    display: flex;
+    justify-content: flex-end; /* ดันตัวกรอบรูปภาพให้ไปอยู่ชิดขวาสุดของหน้าจอ */
+    align-items: flex-start;
+    width: 100%;
+}
+
+.image-wrapper {
+    width: 100%;
+    max-width: 1000px; /* [จุดสำคัญ] จำกัดขนาดความกว้างรูปภาพไม่ให้ใหญ่จนระเบิดเต็มจอ */
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); /* เพิ่มเงาฟุ้งบางๆ ให้ภาพดูมีมิติสวยงามขึ้น */
+}
+
+.presentation-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* ==========================================================================
+   6. Responsive Design (สำหรับขนาดหน้าจอมือถือ)
+   ========================================================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+    .content-row {
+        grid-template-columns: 1fr; /* หากเปิดบนหน้าจอมือถือ เนื้อหาถึงจะเปลี่ยนมาต่อกันแนวดิ่ง */
+        gap: 40px;
+    }
+    .content-right {
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   7. Contact Us Modal (ป๊อปอัปข้อมูลนักศึกษา)
+   ========================================================================== */
+/* พื้นหลังมืดเต็มจอ */
+.modal {
+    display: none; /* ซ่อนไว้ก่อนเริ่มต้น */
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* พื้นหลังโปร่งแสงดำ */
+    backdrop-filter: blur(4px); /* ทำพื้นหลังเบลอให้ดูพรีเมียม */
+    justify-content: center;
+    align-items: center;
+}
+
+/* ตัวกล่องป๊อปอัป */
+.modal-content {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 800px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ปุ่มปิด (X) */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #999;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.modal-title {
+    font-size: 24px;
+    color: #2c3e50;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.modal-divider {
+    border: 0;
+    height: 2px;
+    background-color: #3b7ddd;
+    margin-bottom: 25px;
+    width: 60px;
+}
+
+/* การจัดวางการ์ดนักศึกษา 3 คน */
+.team-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.member-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* รูปถ่ายนักศึกษา */
+.member-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%; /* ทำเป็นวงกลม */
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid #3b7ddd;
+}
+
+.member-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #333333;
+    margin-bottom: 6px;
+}
+
+.member-id {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+/* ปรับหน้าจอเมื่อเปิดในมือถือให้การ์ดเรียงต่อกันแนวดิ่ง */
+@media (max-width: 600px) {
+    .team-container {
+        grid-template-columns: 1fr;
+    }
+}
+

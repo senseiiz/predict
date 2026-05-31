@@ -1,0 +1,489 @@
+/* ==========================================================================
+   1. Reset & Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. Sidebar Design (แถบประวัติสีฟ้าด้านซ้ายสไลด์เลื่อนขึ้นลงได้)
+   ========================================================================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100vh;
+    background-color: #8bbaff;
+    color: #ffffff;
+    z-index: 999;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 80px 10px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.history-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    overflow-x: hidden; 
+    max-height: calc(100vh - 140px);
+    padding-right: 8px; 
+}
+
+.history-list::-webkit-scrollbar { width: 6px; }
+.history-list::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+.history-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.4); border-radius: 10px; }
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+}
+
+.history-item:hover { background-color: rgba(255, 255, 255, 0.15); }
+
+.history-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+}
+
+.history-title-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-meta {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   3. Main Wrapper & Navbar Top
+   ========================================================================== */
+.main-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: padding-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-wrapper.shifted {
+    padding-left: 260px;
+}
+
+.top-navbar {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-right: 40px;
+}
+
+.menu-toggle-zone {
+    width: 65px;
+    height: 100%;
+    background-color: #8bbaff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+}
+
+.btn-toggle {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 28px;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+.logo-mini {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    margin-left: 85px;
+    user-select: none;
+}
+
+.logo-text {
+    font-size: 38px;
+    font-weight: 800;
+    color: #3b7ddd;
+    letter-spacing: -1.5px;
+    line-height: 1;
+}
+
+.logo-badge {
+    position: relative;
+    width: 32px;
+    height: 24px;
+    background-color: #3b7ddd;
+    border-radius: 5px;
+    margin-left: 2px;
+    margin-top: -6px;
+    transform: skew(-8deg) rotate(4deg);
+}
+
+.badge-lines {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 5px 6px;
+}
+
+.line { display: block; width: 100%; height: 2px; background-color: #ffffff; }
+
+.badge-tail {
+    position: absolute;
+    bottom: -5px;
+    left: 5px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 7px 7px 0;
+    border-color: transparent #3b7ddd transparent transparent;
+    transform: rotate(-5deg);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.user-name { font-size: 16px; font-weight: 700; color: #4b86e4; letter-spacing: 0.5px; }
+.user-avatar { font-size: 36px; color: #3b7ddd; }
+
+/* ==========================================================================
+   4. Result Component Design (ปรับขยับวงกลมขึ้น และขยายกรอบข้อความให้ใหญ่ขึ้น)
+   ========================================================================== */
+.result-content-zone {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 40px; /* ลด padding แนวดิ่งลงเล็กน้อย เพื่อช่วยดันทุกอย่างขึ้น */
+}
+
+.result-container {
+    width: 100%;
+    max-width: 900px; /* [ปรับเพิ่ม] ขยายความกว้างรวมของคอนเทนเนอร์เพื่อให้กรอบข้อความกางกว้างขึ้น */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 🔵 วงกลมคะแนน Animated */
+.score-circle-wrapper {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: #ffffff;
+    position: relative;
+    margin-top: -30px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.score-circle-wrapper svg {
+    z-index: 0;
+}
+
+.score-text {
+    font-size: 42px;
+    font-weight: 900;
+    color: #111111;
+    z-index: 1;
+}
+
+#scoreProgress {
+    stroke-dasharray: 565.5;
+    stroke-dashoffset: 565.5;
+    stroke: #5692e8;
+    transition: stroke-dashoffset 1.5s ease-out;
+}
+
+/* ⬛ [ปรับปรุงใหญ่] กล่องข้อความประเมินผล ขยายให้ใหญ่และกว้างเต็มตาขึ้น */
+.feedback-box {
+    width: 100%;
+    min-height: 300px;    /* [ปรับเพิ่ม] ขยายความสูงของกล่องจากเดิม 200px เป็น 280px ให้กล่องใหญ่ขึ้นชัดเจน */
+    padding: 30px 35px;   /* เพิ่มพื้นที่ระยะเยื้องในกล่อง */
+    border: 3px solid #222222;
+    border-radius: 18px;
+    background-color: #ffffff;
+    margin-bottom: 60px;  /* ระยะห่างก่อนถึงกลุ่มปุ่มด้านล่าง */
+}
+
+#feedbackText {
+    font-size: 18px;      /* [ปรับเพิ่ม] ขยายขนาดตัวอักษรเล็กน้อยให้สมดุลกับขนาดกล่องที่ใหญ่ขึ้น */
+    font-weight: 600;
+    color: #333333;
+    line-height: 1.7;
+}
+
+/* 🔘 กลุ่มแถวปุ่มควบคุมด้านล่าง */
+.result-buttons-group {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 160px; /* ระยะห่างระหว่าง 2 ปุ่มคงเดิมตาม Figma */
+}
+
+.btn-result-action {
+    width: 175px;
+    padding: 12px 0;
+    background-color: #2f3441;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s;
+}
+
+.btn-result-action:hover {
+    background-color: #212530;
+}
+
+/* Responsive ปรับเข้ากึ่งกลางเมื่ออยู่บนโมบายล์ */
+@media (max-width: 768px) {
+    .score-circle-wrapper { margin-top: 0; } /* คืนค่าปกติบนมือถือเพื่อไม่ให้ทับหัวเว็บ */
+    .result-buttons-group { gap: 30px; flex-direction: column; align-items: center; }
+    .main-wrapper.shifted { padding-left: 0; }
+    .result-content-zone { padding: 15px; }
+    .logo-mini { margin-left: 75px; }
+    .score-circle-wrapper { width: 170px; height: 170px; }
+    .score-text { font-size: 36px; }
+    .feedback-box { min-height: 220px; }
+}
+
+
+/* ==========================================================================
+   🔵 แก้ไขดีไซน์วงกลมคะแนน (ปรับเพิ่มความหนาของวงแหวนสีฟ้า)
+   ========================================================================== */
+.score-circle-wrapper {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    
+    /* [จุดที่แก้ไข] 
+       ปรับลดพื้นที่วงกลมสีขาวด้านในลงจาก 58% -> 45% 
+       ทำให้ขอบวงแหวนสีฟ้าหนาขึ้นอย่างเห็นได้ชัดและสมส่วนสวยงาม
+    */
+    background: radial-gradient(#ffffff 45%, transparent 46%), 
+                conic-gradient(#5692e8 0% 100%); 
+                
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 35px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.score-circle-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.score-text {
+    font-size: 42px;
+    font-weight: 900;
+    color: #111111;
+}
+
+/* ==========================================================================
+   5. Result Title & Session Info
+   ========================================================================== */
+.result-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #3b7ddd;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.session-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    font-size: 14px;
+    color: #6c757d;
+    flex-wrap: wrap;
+}
+
+.session-info .separator {
+    color: #dee2e6;
+}
+
+.session-info span {
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   6. Result Buttons
+   ========================================================================== */
+.btn-retry {
+    background-color: #3b7ddd;
+}
+
+.btn-retry:hover {
+    background-color: #2d6bc4;
+}
+
+.btn-home {
+    background-color: #6c757d;
+}
+
+.btn-home:hover {
+    background-color: #5a6268;
+}
+
+/* Responsive */
+.feedback-box {
+    width: 100%;
+    min-height: 200px; /* ความสูงแนวนอนสัดส่วนตามรูปภาพของคุณ */
+    padding: 25px 30px;
+    border: 3px solid #222222; /* ขอบเส้นสีดำคมเข้มตามแบบ */
+    border-radius: 18px;       /* ปรับองศาความมน 18px */
+    background-color: #ffffff;
+    margin-bottom: 35px;
+}
+
+#feedbackText {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333333;
+    line-height: 1.6;
+}
+
+/* 🔘 กลุ่มแถวปุ่มควบคุมด้านล่าง */
+.result-buttons-group {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.btn-result-action {
+    min-width: 180px;
+    padding: 14px 30px;
+    background: linear-gradient(135deg, #3b7ddd 0%, #4b86e4 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(59, 125, 221, 0.3);
+    transition: all 0.2s;
+}
+
+.btn-result-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 125, 221, 0.4);
+}
+
+.btn-result-action.btn-home {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+}
+
+.btn-result-action.btn-home:hover {
+    box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+}
+
+/* Responsive ปรับเข้ากึ่งกลางเมื่ออยู่บนโมบายล์ */
+@media (max-width: 992px) {
+    .result-title { font-size: 32px; }
+    .score-circle-wrapper { width: 240px; height: 240px; }
+    .score-text { font-size: 38px; }
+    .feedback-box { padding: 25px 25px; min-height: 250px; }
+}
+
+@media (max-width: 768px) {
+    .result-title { font-size: 28px; margin-bottom: 20px; }
+    .result-buttons-group { gap: 30px; flex-direction: column; align-items: center; }
+    .main-wrapper { padding-left: 0; }
+    .main-wrapper.shifted { padding-left: 0; }
+    .result-content-zone { padding: 15px; }
+    .logo-mini { margin-left: 75px; }
+    .score-circle-wrapper { width: 180px; height: 180px; }
+    .score-text { font-size: 32px; }
+    .feedback-box { padding: 20px 20px; min-height: 200px; }
+    #feedbackText { font-size: 14px; }
+    .session-info { font-size: 12px; gap: 10px; }
+}
+
+@media (max-width: 480px) {
+    .result-title { font-size: 24px; }
+    .score-circle-wrapper { width: 150px; height: 150px; }
+    .score-text { font-size: 28px; }
+    .feedback-box { padding: 15px; min-height: 180px; }
+    .btn-result-action { width: 150px; font-size: 16px; }
+    #feedbackText { font-size: 13px; line-height: 1.5; }
+    .session-info { flex-direction: column; gap: 5px; }
+    .session-info .separator { display: none; }
+}

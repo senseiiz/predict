@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>prepract - Q&A Session</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="QA-style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 class="history-title">ประวัติการใช้งาน</h3>
+        </div>
+        <div class="history-list">
+            <a href="#" class="history-item"><i class="fa-regular fa-comment"></i> การนำเสนอวิจัย AI</a>
+            <a href="#" class="history-item"><i class="fa-regular fa-comment"></i> เทคนิคการพูดต่อหน้าชุมชน</a>
+            <a href="#" class="history-item"><i class="fa-regular fa-comment"></i> ซ้อมพรีเซนต์งานกลุ่ม</a>
+        </div>
+    </aside>
+
+    <div class="main-wrapper" id="mainWrapper">
+
+        <header class="top-navbar">
+            <div class="menu-toggle-zone">
+                <button class="btn-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="logo-mini">
+                <span class="logo-text">prepract</span>
+                <div class="logo-badge">
+                    <div class="badge-lines">
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                    </div>
+                    <div class="badge-tail"></div>
+                </div>
+            </div>
+
+            <div class="user-profile">
+                <span id="displayUsername" class="user-name">USER</span>
+                <i class="fa-regular fa-circle-user user-avatar"></i>
+            </div>
+        </header>
+
+        <main class="qa-content-zone">
+
+            <div class="qa-container">
+                <h1 class="qa-title">Q&A</h1>
+
+                <div class="video-window">
+                    <img src="kind.gif" alt="Lecturer" id="lecturerAvatar" class="lecturer-avatar">
+                </div>
+
+                <div class="meta-info-zone">
+                    <span id="questionNumberDisplay" class="question-counter">คำถามที่ 1/5</span>
+                    <div id="timerDisplay" class="timer-display">2:00</div>
+                </div>
+
+                <div class="question-action-group">
+                    <div id="questionDisplay" class="question-box">
+                        <span class="question-text-content">กดปุ่มไมค์เพื่อเริ่มฟังคำถาม</span>
+                    </div>
+
+                    <button type="button" class="btn-play-question" id="playQuestionBtn" title="ฟังคำถามอีกครั้ง">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                </div>
+
+                <div class="question-action-group">
+                    <div id="questionDisplay" class="question-box">
+                        <!-- <span class="question-text-content">กดปุ่มไมค์เพื่อเริ่มฟังคำถาม</span> -->
+                        <textarea id="textOutput" class="answer-textarea" placeholder="พิมพ์คำตอบที่นี่..." rows="1"></textarea>
+                    </div>
+                    
+                    <button type="button" class="btn-mic" id="speakBtn" title="กดค้างเพื่อพูดคำตอบ" disabled
+                        style="transition: all 0.3s ease;">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+
+                    <!-- <button type="button" class="btn-play-question" id="playQuestionBtn" title="ฟังคำถามอีกครั้ง">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button> -->
+                </div>
+
+                <!-- <div class="controls-zone">
+                    <button type="button" class="btn-mic" id="speakBtn" title="กดค้างเพื่อพูดคำตอบ" disabled
+                        style="transition: all 0.3s ease;">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+
+                </div> -->
+
+                <!-- <input type="text" id="textOutput" class="answer-input" placeholder="พิมพ์คำตอบที่นี่..."> -->
+
+                <button type="button" id="submitAnswerBtn" class="btn-submit-answer">
+                    ส่งคำตอบ
+                </button>
+
+                <div id="statusMessage" class="status-message"></div>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="ai-pipeline.js"></script>
+    <script src="qa.js"></script>
+    <style>
+        .btn-mic:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background-color: #cccccc !important;
+            /* ปรับสีพื้นหลังให้ดูเป็นสีเทาปิดใช้งาน */
+        }
+    </style>
+</body>
+
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>prepract - Choose the Level</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="level-style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 class="history-title">ประวัติการใช้งาน</h3>
+        </div>
+        <div class="history-list">
+            <a href="#" class="history-item"><i class="fa-regular fa-comment"></i> การนำเสนอวิจัย AI</a>
+            <a href="#" class="history-item"><i class="fa-regular fa-comment"></i> เทคนิคการพูดต่อหน้าชุมชน</a>
+            <a href="#" class="history-item"><i class="fa-regular fa-comment"></i> ซ้อมพรีเซนต์งานกลุ่ม</a>
+        </div>
+    </aside>
+
+    <div class="main-wrapper" id="mainWrapper">
+
+        <header class="top-navbar">
+            <div class="menu-toggle-zone">
+                <button class="btn-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="logo-mini">
+                <span class="logo-text">prepract</span>
+                <div class="logo-badge">
+                    <div class="badge-lines">
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                    </div>
+                    <div class="badge-tail"></div>
+                </div>
+            </div>
+
+            <div class="user-profile">
+                <span id="displayUsername" class="user-name">USER</span>
+                <i class="fa-regular fa-circle-user user-avatar"></i>
+            </div>
+        </header>
+
+        <main class="form-content-zone">
+            <form class="level-form">
+
+                <h2 class="section-title">
+                    choose the level
+                    <button type="button" id="btnOpenRules" class="btn-help-pop"><i
+                            class="fa-regular fa-circle-question"></i></button>
+                </h2>
+
+                <!-- ==========================================================================
+     [เพิ่มโค้ดชุดนี้ไว้ล่างสุดของหน้าจอ ก่อนแท็ก <script src="script.js"></script>]
+     ========================================================================== -->
+                <div class="modal-overlay" id="rulesModal">
+                    <div class="modal-card">
+                        <!-- ปุ่มกากบาทปิดกล่อง -->
+                        <button type="button" class="modal-close-btn" id="btnCloseRules">&times;</button>
+
+                        <h3 class="modal-header">🏆 เกณฑ์ระดับความยาก (Level Rules)</h3>
+
+                        <div class="modal-body">
+                            <!-- เกณฑ์ Easy -->
+                            <div class="rule-row">
+                                <span class="badge-mini easy">Easy</span>
+                                <p class="rule-desc">ถามคำถามอย่างตรงไปตรงมาตามสคริปต์ ไม่ลงรายละเอียดมาก
+                                    เหมาะสำหรับการซ้อมรอบแรก</p>
+                            </div>
+
+                            <!-- เกณฑ์ Medium -->
+                            <div class="rule-row">
+                                <span class="badge-mini medium">Medium</span>
+                                <p class="rule-desc">ถามคำถามขยายความจากสคริปต์
+                                    มีการสุ่มลงรายละเอียดในบางประเด็นและมีระยะเวลาที่จำกัด</p>
+                            </div>
+
+                            <!-- เกณฑ์ Hard -->
+                            <div class="rule-row">
+                                <span class="badge-mini hard">Hard</span>
+                                <p class="rule-desc">ถามคำถามเชิงให้คิดวิเคราะห์เพื่อทดสอบไหวพริบในระยะเวลาที่จำกัด</p>
+                            </div>
+                            <p class="rule-desc">Note : จำกัดเวลาในการตอบคำถามข้อละ 2 นาที</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="level-options">
+                    <button type="button" class="btn-level easy active" data-level="easy">Easy</button>
+                    <button type="button" class="btn-level medium" data-level="medium">Medium</button>
+                    <button type="button" class="btn-level hard" data-level="hard">Hard</button>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Title :</label>
+                    <input type="text" class="input-subject" required>
+                </div>
+
+                <!-- <div class="form-group">
+                    <label class="form-label">Lecturer’s Personality :</label>
+                    <div class="select-wrapper">
+                        <select class="select-personality" required>
+                            <option value="" disabled selected hidden>-- Select Personality --</option>
+                            <option value="kind">ใจดี เป็นกันเอง (Kind / Friendly)</option>
+                            <option value="strict">เจ้าระเบียบ ดุดัน (Strict / Serious)</option>
+                            <option value="academic">เน้นทฤษฎี วิชาการจ๋า (Highly Academic)</option>
+                            <option value="unpredictable">เดาใจยาก คำถามแหวกแนว (Unpredictable)</option>
+                        </select>
+                    </div>
+                </div> -->
+
+                <div class="form-group">
+                    <label class="form-label">Lecturer’s Personality :</label>
+                    <div class="select-wrapper">
+                        <select id="personalitySelect" class="select-personality" name="personality_id" required>
+                            <option value="">-- กรุณาเลือกตำแหน่ง --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-next">NEXT</button>
+
+            </form>
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

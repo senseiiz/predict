@@ -1,0 +1,288 @@
+/* ==========================================================================
+   1. Reset & Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. Sidebar Design (แถบเก็บประวัติสีฟ้าด้านซ้ายสไลด์เข้าออก)
+   ========================================================================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100vh;
+    background-color: #8bbaff;
+    color: #ffffff;
+    z-index: 999;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 80px 20px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.history-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-item:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.history-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+}
+
+.history-title-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-meta {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   3. Main Content Area & Top Navbar
+   ========================================================================== */
+.main-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: padding-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ขยับเนื้อหาหน้าจอหลักไปทางขวาเมื่อเมนูกางออกบนจอใหญ่ */
+.main-wrapper.shifted {
+    padding-left: 260px;
+}
+
+/* แถบเมนูด้านบน */
+.top-navbar {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    padding-right: 40px;
+}
+
+/* แถบโซนสีฟ้าซ้ายสุดสำหรับวางปุ่ม Hamburger */
+.menu-toggle-zone {
+    width: 65px;
+    height: 100%;
+    background-color: #8bbaff; /* สีฟ้าตัดตามแนวขอบซ้ายเป๊ะตามภาพถ่าย */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1000; /* อยู่เหนือโครงสร้างปกติเสมอเพื่อให้กดเปิดปิดได้ตลอด */
+}
+
+.btn-toggle {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 28px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* โปรไฟล์ฝั่งขวา */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto; /* ผลักไปขวาสุด */
+}
+
+.user-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #4b86e4; /* สีน้ำเงินสว่างตามแบบฟิกม่า */
+    letter-spacing: 0.5px;
+}
+
+.user-avatar {
+    font-size: 36px;
+    color: #3b7ddd;
+}
+
+/* ==========================================================================
+   4. Center Brand Content & START Button
+   ========================================================================== */
+.center-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 80px; /* ถอยขึ้นด้านบนนิดหน่อยเพื่อให้สมส่วนเซนเตอร์ */
+}
+
+/* โลโก้แบรนด์เอกลักษณ์ของกลุ่ม */
+.logo-container {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    margin-bottom: 40px;
+    user-select: none;
+}
+
+.logo-text {
+    font-size: 72px; /* ขนาดขยายใหญ่พิเศษสมบูรณ์แบบตรงกลางจอ */
+    font-weight: 800;
+    color: #3b7ddd;
+    letter-spacing: -3px;
+    line-height: 1;
+}
+
+.logo-badge {
+    position: relative;
+    width: 58px;
+    height: 44px;
+    background-color: #3b7ddd;
+    border-radius: 8px;
+    margin-left: 6px;
+    margin-top: -14px;
+    transform: skew(-8deg) rotate(4deg);
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.badge-lines {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 10px 11px;
+}
+
+.line {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #ffffff;
+    border-radius: 1.5px;
+}
+
+.badge-tail {
+    position: absolute;
+    bottom: -8px;
+    left: 10px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 11px 11px 0;
+    border-color: transparent #3b7ddd transparent transparent;
+    transform: rotate(-5deg);
+}
+
+/* ปุ่ม START ทรงสี่เหลี่ยมผืนผ้ามนสีเข้ม */
+.btn-start {
+    width: 210px;
+    padding: 16px 0;
+    background-color: #2f3441; /* สีเทาเข้มชาร์โคลโทนสุภาพตามแบบดีไซน์ */
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-start:hover {
+    background-color: #212530;
+}
+
+.btn-start:active {
+    transform: scale(0.98); /* เพิ่มมิติกดปุ่มยุบตัวเล็กน้อย */
+}
+
+/* ปรับสัดส่วนหน้าจอให้รองรับจอขนาดกลางและเล็ก */
+@media (max-width: 992px) {
+    .logo-text { font-size: 58px; }
+    .hero-section { padding: 60px 30px; }
+    .btn-cta { padding: 16px 35px; font-size: 18px; }
+}
+
+@media (max-width: 768px) {
+    .logo-text { font-size: 50px; }
+    .logo-badge { width: 40px; height: 30px; margin-top: -8px; }
+    .badge-lines { padding: 7px 8px; }
+    .line { height: 2px; }
+    .main-wrapper { padding-left: 0; }
+    .main-wrapper.shifted { padding-left: 0; }
+    .hero-section { padding: 40px 20px; }
+    .hero-title { font-size: 28px; }
+    .hero-subtitle { font-size: 16px; }
+    .btn-cta { padding: 14px 28px; font-size: 16px; width: 100%; max-width: 300px; }
+}
+
+@media (max-width: 480px) {
+    .logo-text { font-size: 40px; }
+    .hero-section { padding: 30px 15px; }
+    .hero-title { font-size: 24px; }
+    .hero-subtitle { font-size: 14px; margin-bottom: 30px; }
+    .btn-cta { padding: 12px 24px; font-size: 15px; }
+}

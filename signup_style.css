@@ -1,0 +1,302 @@
+/* ==========================================================================
+   1. Reset & Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* แบ่งหน้าจอซ้าย-ขวาอย่างชัดเจนเด็ดขาด */
+.split-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* แบ่งพื้นที่ 50/50 เท่ากันสองฝั่ง */
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ==========================================================================
+   2. Left Side Content & Form
+   ========================================================================== */
+.content-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    background-color: #ffffff;
+}
+
+/* กลุ่มข้อความต้อนรับด้านบน */
+.welcome-header {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.welcome-title {
+    font-size: 48px;
+    font-weight: 800;
+    color: #111111;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+}
+
+.logo-text {
+    color: #3b7ddd;
+}
+
+/* โลโก้กล่องข้อความจิ๋วขวาบนอักษร prepract */
+.logo-badge {
+    position: relative;
+    width: 38px;
+    height: 28px;
+    background-color: #3b7ddd;
+    border-radius: 6px;
+    margin-left: 6px;
+    margin-top: -12px;
+    transform: skew(-8deg) rotate(4deg);
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.badge-lines {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 6px 7px;
+}
+
+.line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #ffffff;
+    border-radius: 1px;
+}
+
+.badge-tail {
+    position: absolute;
+    bottom: -5px;
+    left: 6px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 8px 8px 0;
+    border-color: transparent #3b7ddd transparent transparent;
+    transform: rotate(-5deg);
+}
+
+/* สโลแกนบรรทัดที่สอง */
+.subtitle {
+    font-size: 18px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 45px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   3. Sign Up Form Inputs (ดีไซน์ช่องกรอกทึบตามแบบฟิกม่า)
+   ========================================================================== */
+.signup-form {
+    width: 100%;
+    max-width: 320px; /* คุมความกว้างช่องฟอร์มทั้งหมดให้อยู่ตรงกลางตามแบบ */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.input-group {
+    width: 100%;
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 20px;
+    background-color: #757575; /* สีเทาเข้มแบบ Matt ของตัวช่องกรอก */
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    outline: none;
+    text-align: center; /* พิมพ์และแสดงตัวอักษรตรงกลาง */
+}
+
+.input-group input::placeholder {
+    color: #e0e0e0;
+    font-weight: 500;
+}
+
+/* การตกแต่งพิเศษ: ช่อง Email มีไอคอนซ้ายมือ */
+.email-wrapper {
+    position: relative;
+}
+.email-wrapper .email-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #e0e0e0;
+    font-size: 16px;
+    z-index: 2;
+}
+
+/* Toggle password icon positioning */
+.input-group .toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a0a0a0;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 2;
+}
+.input-group input[type="password"],
+.input-group input[type="text"] {
+    padding-right: 40px;
+}
+
+/* การตกแต่งพิเศษ: ช่อง Birthday (แก้ดีไซน์ Input แบบ Date ให้สวยงาม) */
+.birthday-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: #757575;
+    border-radius: 8px;
+    padding-left: 20px;
+}
+
+.birthday-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #a8caff; /* สีฟ้าจางนำหน้าคำว่า dd/mm/yyyy */
+    white-space: nowrap;
+    padding-right: 5px;
+}
+
+.birthday-wrapper input[type="date"] {
+    background: transparent;
+    text-align: left;
+    padding: 12px 10px 12px 0;
+    color: #e0e0e0;
+    cursor: pointer;
+}
+
+/* จัดรูปแบบตัวหนังสือพิมพ์เล็ก-ใหญ่ในช่องรหัสผ่านให้สมดุล */
+.confirm-wrapper input::placeholder {
+    text-transform: none; 
+}
+
+/* ปุ่มกด Sign Up */
+.btn-signup-submit {
+    width: 150px;
+    padding: 10px 0;
+    background-color: #3b7ddd;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 15px;
+    margin-bottom: 35px;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+.btn-signup-submit:hover {
+    background-color: #2a66c2;
+}
+
+/* ส่วนท้ายสุดสลับไปหน้าเข้าสู่ระบบ */
+.login-footer {
+    font-size: 13px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.login-footer a {
+    color: #3b7ddd;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   4. Right Side Image (รูปถ่ายเต็มจอฝั่งขวา)
+   ========================================================================== */
+.content-right {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.bg-presentation-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* บังคับให้รูปครอบคลุมพื้นที่ฝั่งขวาทั้งหมดอย่างสวยงาม */
+    display: block;
+}
+
+/* ==========================================================================
+   5. Responsive (ปรับหน้าจอเมื่อเปิดบนอุปกรณ์ขนาดเล็ก)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .split-container {
+        grid-template-columns: 1fr; /* ยุบเหลือ 1 คอลัมน์แถวเดียวแนวดิ่ง */
+    }
+    .content-right {
+        display: none; /* ซ่อนรูปภาพฝั่งขวาไปบนหน้าจอมือถือเพื่อให้สมัครสมาชิกสะดวกขึ้น */
+    }
+    .welcome-title {
+        font-size: 36px;
+    }
+}
+
+.select-personality {
+    width: 100%;
+    padding: 22px 25px;
+    border: 0px solid ; /* ขอบดำเหมือนเดิมตามภาพ */
+    border-radius: 18px;       /* มน 18px เท่ากับช่องข้างบน */
+    font-size: 18px;
+    font-weight: 600;
+    color: #e0e0e0;
+    outline: none;
+    cursor: pointer;
+    
+    /* ล้างหัวลูกศรมาตรฐานของบราวเซอร์ออกเพื่อให้จัดสไตล์เองได้สวยงาม */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #757575;
+}
+
+.form-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.form-label {
+    font-size: 20px;
+    font-weight: 800;
+    color: #222222;
+    margin-bottom: 12px;
+}

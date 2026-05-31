@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>prepract admin - Add AI Character</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="character-style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 class="history-title">เมนูผู้ดูแลระบบ</h3>
+        </div>
+        <div class="history-list">
+            <a href="#" class="history-item"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+            <a href="#" class="history-item"><i class="fa-regular fa-user"></i> จัดการ User</a>
+            <a href="#" class="history-item active"><i class="fa-solid fa-robot"></i> จัดการ AI Character</a>
+        </div>
+    </aside>
+
+    <div class="main-wrapper" id="mainWrapper">
+
+        <header class="top-navbar">
+            <div class="menu-toggle-zone">
+                <button class="btn-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="logo-admin-group">
+                <span class="label-admin-prefix">admin</span>
+                <div class="logo-mini">
+                    <span class="logo-text">prepract</span>
+                    <div class="logo-badge">
+                        <div class="badge-lines">
+                            <span class="line"></span>
+                            <span class="line"></span>
+                            <span class="line"></span>
+                            <span class="line"></span>
+                        </div>
+                        <div class="badge-tail"></div>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <main class="form-content-zone">
+            <div class="form-card-container">
+
+                <h1 class="form-main-title">Add - AI Character</h1>
+
+                <form class="character-upload-form" id="characterForm">
+
+                    <div class="form-group-block">
+                        <label class="input-label-text">title</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fa-solid fa-user-pen field-icon"></i>
+                            <input type="text" class="form-control-input" placeholder="Character name" required
+                                id="charTitle">
+                        </div>
+                    </div>
+
+                    <div class="form-group-block">
+                        <label class="input-label-text">image</label>
+                        <div class="upload-dashed-box">
+                            <input type="file" id="imageUpload" class="hidden-file-input" accept="image/*" required>
+                            <label for="imageUpload" class="upload-trigger-label" id="uploadLabel">
+                                <i class="fa-regular fa-image upload-box-icon"></i>
+                                <span class="upload-box-text">Click to upload image</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group-block">
+                        <label class="input-label-text">Personality</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fa-solid fa-user-pen field-icon"></i>
+                            <input type="text" class="form-control-input" placeholder="Personality detail" required
+                                id="charPersonality">
+                        </div>
+                    </div>
+
+                    <div class="form-group-block">
+                        <label class="input-label-text">difficulty_level</label>
+                        <div class="select-dropdown-wrapper">
+                            <select class="form-control-select" required id="charLevel">
+                                <option value="" disabled selected hidden>Select</option>
+                                <option value="1">1 (Easy)</option>
+                                <option value="2">2 (Medium)</option>
+                                <option value="3">3 (Hard)</option>
+                                <option value="4">4 (Unpredictable)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- <div class="submit-action-zone">
+                        <button type="submit" class="btn-submit-character">Save Character</button>
+                    </div> -->
+                    <div class="submit-action-zone">
+                        <form id="add-character-form">
+                            <button type="button" class="btn btn-primary btn-character-submit">Save Character</button>
+                        </form>
+                    </div>
+                </form>
+
+            </div>
+        </main>
+    </div>
+    </div>
+
+    <script src="character.js"></script>
+</body>
+
+</html>

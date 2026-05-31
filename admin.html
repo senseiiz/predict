@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>prepract - Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 class="history-title">เมนูผู้ดูแลระบบ</h3>
+        </div>
+        <div class="history-list">
+            <a href="#" class="history-item active"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+            <a href="#" class="history-item"><i class="fa-regular fa-user"></i> จัดการ User</a>
+            <a href="#" class="history-item"><i class="fa-solid fa-robot"></i> จัดการ AI Character</a>
+        </div>
+    </aside>
+
+    <div class="main-wrapper" id="mainWrapper">
+
+        <header class="top-navbar">
+            <div class="menu-toggle-zone">
+                <button class="btn-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="logo-admin-group">
+                <span class="label-admin-prefix">admin</span>
+                <div class="logo-mini">
+                    <span class="logo-text">prepract</span>
+                    <div class="logo-badge">
+                        <div class="badge-lines">
+                            <span class="line"></span>
+                            <span class="line"></span>
+                            <span class="line"></span>
+                            <span class="line"></span>
+                        </div>
+                        <div class="badge-tail"></div>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <main class="dashboard-content">
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <i class="fa-regular fa-hand-pointer card-icon"></i>
+                    <h2 class="stat-number">320</h2>
+                    <p class="stat-label">Visiter</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-regular fa-user card-icon"></i>
+                    <h2 class="stat-number">120</h2>
+                    <p class="stat-label">User</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-book-open card-icon"></i>
+                    <h2 class="stat-number">198</h2>
+                    <p class="stat-label">Project</p>
+                </div>
+            </section>
+
+            <section class="table-section">
+                <h3 class="table-section-title">User</h3>
+                <div class="table-card">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Role</th>
+                                <th class="text-center">Email</th>
+                                <th class="text-center">Created</th>
+                                <th class="actions-column"></th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="user-table-body"></tbody>
+
+                    </table>
+                </div>
+            </section>
+
+            <section class="table-section">
+                <div class="table-header-row">
+                    <h3 class="table-section-title">AI Character</h3>
+                    <button type="button" class="btn-add-new"><i class="fa-solid fa-plus"></i> Add</button>
+                </div>
+                <div class="table-card">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Personality</th>
+                                <th class="text-center">Difficulty Level</th>
+                                <th class="actions-column"></th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="character-table-body"></tbody>
+
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>

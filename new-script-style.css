@@ -1,0 +1,287 @@
+/* ==========================================================================
+   1. Reset & Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. Sidebar Design (แถบประวัติสีฟ้าด้านซ้ายสไลด์เลื่อนได้ - สเปกเดียวกับหน้าก่อน)
+   ========================================================================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100vh;
+    background-color: #8bbaff; /* สีฟ้าตรงตามแบบ */
+    color: #ffffff;
+    z-index: 999;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 80px 10px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.history-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    overflow-x: hidden; 
+    max-height: calc(100vh - 140px);
+    padding-right: 8px; 
+}
+
+/* Custom Scrollbar */
+.history-list::-webkit-scrollbar { width: 6px; }
+.history-list::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+.history-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.4); border-radius: 10px; }
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+}
+
+.history-item:hover { background-color: rgba(255, 255, 255, 0.15); }
+
+/* ==========================================================================
+   3. Main Wrapper & Navbar Top (จัดตำแหน่งปุ่มสามขีดและโปรไฟล์ผู้ใช้)
+   ========================================================================== */
+.main-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: padding-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-wrapper.shifted {
+    padding-left: 260px;
+}
+
+.top-navbar {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-right: 40px;
+}
+
+/* บล็อกแถบสีฟ้าซ้ายสุดสำหรับวางปุ่ม Hamburger */
+.menu-toggle-zone {
+    width: 65px;
+    height: 100%;
+    background-color: #8bbaff; /* สีฟ้าตัดตามแนวขอบซ้าย */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+}
+
+.btn-toggle {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 28px;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+/* 🏷️ โลโก้แบรนด์จิ๋ว (แก้ปัญหาฟอนต์พัง ขนาดต้องเท่าหน้าก่อนๆ) */
+.logo-mini {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    margin-left: 85px; /* ดันหลบขอบฟ้า */
+    user-select: none;
+}
+
+.logo-text {
+    font-size: 38px;
+    font-weight: 800;
+    color: #3b7ddd;
+    letter-spacing: -1.5px;
+    line-height: 1;
+}
+
+.logo-badge {
+    position: relative;
+    width: 32px;
+    height: 24px;
+    background-color: #3b7ddd;
+    border-radius: 5px;
+    margin-left: 2px;
+    margin-top: -6px;
+    transform: skew(-8deg) rotate(4deg);
+}
+
+.badge-lines {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 5px 6px;
+}
+
+.line { display: block; width: 100%; height: 2px; background-color: #ffffff; }
+
+.badge-tail {
+    position: absolute;
+    bottom: -5px;
+    left: 5px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 7px 7px 0;
+    border-color: transparent #3b7ddd transparent transparent;
+    transform: rotate(-5deg);
+}
+
+/* 👤 โปรไฟล์ผู้ใช้ฝั่งขวาสุด (แก้ขนาดฟอนต์และสีน้ำเงินสว่างให้ตรงตามสเปก) */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.user-name { 
+    font-size: 16px; 
+    font-weight: 700; 
+    color: #4b86e4; /* สีน้ำเงินสว่างตรงตามสเปก */
+    letter-spacing: 0.5px; 
+}
+
+.user-avatar { 
+    font-size: 36px; 
+    color: #3b7ddd; 
+}
+
+/* ==========================================================================
+   4. Script View Design (ส่วนเนื้อหากลางหน้าจอ ปรับยกสัดส่วนขึ้น)
+   ========================================================================== */
+.script-view-zone {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 40px; /* ลดระยะแนวดิ่งลงเพื่อดันเนื้อหาขึ้น */
+}
+
+.script-container {
+    width: 100%;
+    max-width: 900px; /* ขยายความกว้างกล่องให้ออกมาสมดุลสวยงาม */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* หัวข้อพาดหัว Script สีฟ้าน้ำเงิน */
+.script-page-title {
+    font-size: 64px;
+    font-weight: 900;
+    color: #3b7ddd;
+    letter-spacing: -1px;
+    margin-top: -20px; /* ขยับตัวหนังสือสคริปต์ขึ้นอีกหน่อย */
+    margin-bottom: 25px;
+}
+
+/* กล่องข้อความสคริปต์ขนาดใหญ่ขอบหนาสีดำมน */
+.script-display-box {
+    width: 100%;
+    min-height: 400px; /* ปรับขนาดความสูงกล่องให้อ่านง่ายเต็มตาขึ้น */
+    padding: 30px 35px;
+    border: 3px solid #222222;
+    border-radius: 18px;
+    background-color: #ffffff;
+    margin-bottom: 35px;
+    overflow-y: auto;
+}
+
+#scriptText {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333333;
+    line-height: 1.7;
+}
+
+/* โซนปุ่ม Finish! */
+.action-zone {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-finish {
+    width: 190px;
+    padding: 14px 0;
+    background-color: #2f3441;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-finish:hover {
+    background-color: #212530;
+}
+
+.btn-finish:active {
+    transform: scale(0.97);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .script-page-title { font-size: 46px; margin-top: 0; }
+    .main-wrapper.shifted { padding-left: 0; }
+    .script-view-zone { padding: 15px; }
+    .logo-mini { margin-left: 75px; }
+    .script-display-box { min-height: 280px; padding: 20px; }
+}

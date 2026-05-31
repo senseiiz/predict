@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>prepract - Evaluation Result</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="result-style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 class="history-title">ประวัติการใช้งาน</h3>
+        </div>
+        <div class="history-list" id="historyList">
+            <!-- ประวัติจะถูกโหลดจาก API ที่นี่ -->
+        </div>
+    </aside>
+
+    <div class="main-wrapper" id="mainWrapper">
+
+        <header class="top-navbar">
+            <div class="menu-toggle-zone">
+                <button class="btn-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="logo-mini">
+                <span class="logo-text">prepract</span>
+                <div class="logo-badge">
+                    <div class="badge-lines">
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                    </div>
+                    <div class="badge-tail"></div>
+                </div>
+            </div>
+
+            <div class="user-profile">
+                <span id="displayUsername" class="user-name">USER</span>
+                <i class="fa-regular fa-circle-user user-avatar"></i>
+            </div>
+        </header>
+
+        <main class="result-content-zone">
+            <div class="result-container">
+
+                <h1 class="result-title">ผลการประเมิน</h1>
+
+                <div
+                    style="position: relative; width: 220px; height: 220px; margin: 20px auto; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+
+                    <svg width="200" height="200" style="display: block;">
+                        <circle cx="100" cy="100" r="90" fill="none" stroke="#e8e8e8" stroke-width="10"
+                            transform="rotate(-90 100 100)" />
+                        <circle id="scoreProgress" cx="100" cy="100" r="90" fill="none" stroke="#5692e8"
+                            stroke-width="10" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="565.5"
+                            transform="rotate(-90 100 100)" />
+                    </svg>
+
+                    <span class="score-text" id="displayScore"
+                        style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 36px; font-weight: 800; font-family: 'Inter', sans-serif; color: #1a1a1a; z-index: 10;">--/--</span>
+                </div>
+                <div class="session-info" id="sessionInfo">
+                    <span id="levelDisplay">ระดับ: -</span>
+                    <span class="separator">|</span>
+                    <span id="personalityDisplay">บุคลิค: -</span>
+                    <span class="separator">|</span>
+                    <span id="titleDisplay">หัวข้อ: -</span>
+                </div>
+
+                <div class="feedback-box">
+                    <p id="feedbackText">กำลังโหลดผลการประเมิน...</p>
+                </div>
+
+                <div class="result-buttons-group">
+                    <button type="button" class="btn-result-action btn-retry" id="btnSavePdf">
+                        <i class="fa-solid fa-file-pdf"></i> Save PDF
+                    </button>
+                    <button type="button" class="btn-result-action btn-home" id="btnNewScript">
+                        <i class="fa-solid fa-file-alt"></i> New Script
+                    </button>
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script src="result.js"></script>
+
+</body>
+
+</html>

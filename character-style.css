@@ -1,0 +1,275 @@
+/* ==========================================================================
+   1. Reset & Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. Sidebar Navigation (เมนูด้านซ้าย)
+   ========================================================================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100vh;
+    background-color: #8bbaff;
+    color: #ffffff;
+    z-index: 1005;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 80px 10px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar.active { left: 0; }
+.history-title { font-size: 16px; font-weight: 700; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
+.history-list { display: flex; flex-direction: column; gap: 8px; }
+.history-item { display: flex; align-items: center; gap: 12px; color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 12px; border-radius: 8px; }
+.history-item:hover, .history-item.active { background-color: rgba(255, 255, 255, 0.2); }
+
+/* ==========================================================================
+   3. Main Wrapper & Header Section
+   ========================================================================== */
+.main-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: padding-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-wrapper.shifted { padding-left: 260px; }
+
+.top-navbar {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-right: 40px;
+    border-bottom: 2px solid #5692e8;
+}
+
+.menu-toggle-zone {
+    width: 65px;
+    height: 100%;
+    background-color: #8bbaff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+}
+
+.btn-toggle { background: none; border: none; color: #ffffff; font-size: 28px; cursor: pointer; width: 100%; height: 100%; }
+.logo-admin-group { display: flex; align-items: center; margin-left: 85px; }
+.label-admin-prefix { font-size: 14px; font-weight: 800; color: #fca136; margin-right: 4px; margin-top: 6px; user-select: none; }
+.logo-mini { display: flex; align-items: flex-start; position: relative; }
+.logo-text { font-size: 38px; font-weight: 800; color: #3b7ddd; letter-spacing: -1.5px; line-height: 1; }
+.logo-badge { position: relative; width: 32px; height: 24px; background-color: #3b7ddd; border-radius: 5px; margin-left: 2px; margin-top: -6px; transform: skew(-8deg) rotate(4deg); }
+.badge-lines { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 5px 6px; }
+.line { display: block; width: 100%; height: 2px; background-color: #ffffff; }
+.badge-tail { position: absolute; bottom: -5px; left: 5px; width: 0; height: 0; border-style: solid; border-width: 0 7px 7px 0; border-color: transparent #3b7ddd transparent transparent; transform: rotate(-5deg); }
+
+.admin-profile { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.profile-text-group { display: flex; flex-direction: column; align-items: flex-end; }
+.admin-name { font-size: 16px; font-weight: 800; color: #3070d6; letter-spacing: 0.5px; }
+.admin-role { font-size: 11px; font-weight: 700; color: #5692e8; margin-top: -2px; }
+.admin-avatar { font-size: 36px; color: #3070d6; }
+
+/* ==========================================================================
+   4. Form Box Layout (กรอบฟอร์มขอบบางกึ่งกลางตามภาพเป๊ะ)
+   ========================================================================== */
+.form-content-zone {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.form-card-container {
+    width: 100%;
+    max-width: 780px; /* บีบขนาดความกว้างบล็อกฟอร์มให้สัดส่วนตรงตามหน้าจอ */
+    border: 1.5px solid #5a5a5a; /* สีกรอบการ์ดฟอร์มตามรูปภาพ */
+    border-radius: 12px;
+    background-color: #ffffff;
+    padding: 40px 50px;
+}
+
+/* หัวข้อสีฟ้าน้ำเงินตัวหนาใหญ่กลางการ์ด */
+.form-main-title {
+    font-size: 36px;
+    font-weight: 900;
+    color: #3070d6;
+    text-align: center;
+    margin-bottom: 35px;
+    letter-spacing: -0.5px;
+}
+
+.form-group-block {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24px;
+}
+
+/* ชื่อฟิลด์ข้อความสีฟ้าน้ำเงินตัวเล็ก */
+.input-label-text {
+    font-size: 16px;
+    font-weight: 800;
+    color: #3070d6;
+    margin-bottom: 8px;
+}
+
+/* 📥 สไตล์กล่องกรอกข้อมูลหัวข้อแรก (Title) */
+.input-icon-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.field-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #3070d6; /* สีไอคอนคนเขียนหนังสือ */
+}
+
+.form-control-input {
+    width: 100%;
+    padding: 16px 20px 16px 54px; /* เผื่อพื้นที่ด้านซ้ายให้ไอคอน */
+    border: 1.5px solid #222222;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #222222;
+    outline: none;
+}
+.form-control-input::placeholder { color: #222222; font-weight: 700; opacity: 1; }
+
+/* 🖼️ กล่องอัปโหลดรูปภาพแบบเส้นประสีฟ้านม (Dashed Upload) */
+.upload-dashed-box {
+    width: 100%;
+    min-height: 190px;
+    border: 2px dashed #5692e8; /* เส้นประสีฟ้า */
+    border-radius: 10px;
+    background-color: #ebf3ff;   /* พื้นหลังฟ้านมโปร่งแสงตามดีไซน์รูป */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hidden-file-input { display: none; }
+
+.upload-trigger-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+}
+
+.upload-box-icon {
+    font-size: 46px;
+    color: #3070d6;
+    margin-bottom: 12px;
+}
+
+.upload-box-text {
+    font-size: 15px;
+    font-weight: 800;
+    color: #3070d6;
+}
+
+/* พรีเซนต์แสดงรูปหลังจากอัปโหลดไฟล์เสร็จแล้ว */
+.preview-img {
+    width: 100%;
+    height: 100%;
+    max-height: 220px;
+    object-fit: contain;
+}
+
+/* 🔽 กล่องจัด Dropdown พร้อมใส่ลูกศร Custom ปลายแถวแบบฟิกม่า */
+.select-dropdown-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.select-dropdown-wrapper::after {
+    content: "\f107"; /* ไอคอนลูกศรชี้ลง FontAwesome */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #3070d6; /* ลูกศรสีน้ำเงินฟ้า */
+    font-size: 20px;
+    pointer-events: none; /* ล็อกไว้ไม่ให้รบกวนจังหวะเล็งกดคลิกของเบราว์เซอร์ */
+}
+
+.form-control-select {
+    width: 100%;
+    padding: 16px 20px;
+    border: 1.5px solid #222222;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #222222;
+    outline: none;
+    appearance: none; /* ซ่อนลูกศรเก่าเดิมๆ เชยๆ ของเบราว์เซอร์ระบบ */
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+/* 🔘 ปุ่มบันทึกข้อมูลใต้ฟอร์ม (คุณปรับแต่งเพิ่มเพื่อความสมบูรณ์ในการยิงข้อมูลหลังบ้าน) */
+.submit-action-zone {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.btn-character-submit {
+    padding: 12px 35px;
+    background-color: #3070d6;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(48, 112, 214, 0.2);
+    transition: background-color 0.15s;
+}
+.btn-character-submit:hover { background-color: #2155a9; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-wrapper.shifted { padding-left: 0; }
+    .form-content-zone { padding: 15px; }
+    .form-card-container { padding: 25px 20px; }
+    .logo-admin-group { margin-left: 75px; }
+    .form-main-title { font-size: 28px; }
+}

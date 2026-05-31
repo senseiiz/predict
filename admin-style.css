@@ -1,0 +1,373 @@
+/* ==========================================================================
+   1. Reset & Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. Sidebar Design (แถบเมนูด้านซ้าย)
+   ========================================================================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100vh;
+    background-color: #8bbaff;
+    color: #ffffff;
+    z-index: 1005;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 80px 10px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.history-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.history-item:hover, .history-item.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   3. Main Wrapper & Navbar Top (ส่วนหัวแอดมินและโลโก้ผสม)
+   ========================================================================== */
+.main-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: padding-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-wrapper.shifted {
+    padding-left: 260px;
+}
+
+.top-navbar {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-right: 40px;
+    border-bottom: 2px solid #5692e8; /* เส้นใต้น้ำเงินฟ้ายาวขนานจอ */
+}
+
+.menu-toggle-zone {
+    width: 65px;
+    height: 100%;
+    background-color: #8bbaff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+}
+
+.btn-toggle {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 28px;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+/* กลุ่มจัดเรียงโลโก้พ่วงคำว่า admin สีส้มสลัวนำหน้า */
+.logo-admin-group {
+    display: flex;
+    align-items: center;
+    margin-left: 85px; /* ดันหลบพื้นที่บล็อกขอบฟ้าปุ่มกด */
+}
+
+.label-admin-prefix {
+    font-size: 14px;
+    font-weight: 800;
+    color: #fca136; /* เฉดสีส้มเหลืองคำว่า admin ตามรูปภาพ */
+    margin-right: 4px;
+    margin-top: 6px;
+    user-select: none;
+}
+
+.logo-mini {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    user-select: none;
+}
+
+.logo-text { font-size: 38px; font-weight: 800; color: #3b7ddd; letter-spacing: -1.5px; line-height: 1; }
+.logo-badge { position: relative; width: 32px; height: 24px; background-color: #3b7ddd; border-radius: 5px; margin-left: 2px; margin-top: -6px; transform: skew(-8deg) rotate(4deg); }
+.badge-lines { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 5px 6px; }
+.line { display: block; width: 100%; height: 2px; background-color: #ffffff; }
+.badge-tail { position: absolute; bottom: -5px; left: 5px; width: 0; height: 0; border-style: solid; border-width: 0 7px 7px 0; border-color: transparent #3b7ddd transparent transparent; transform: rotate(-5deg); }
+
+/* สไตล์ข้อมูลโปรไฟล์แอดมินขวาสุด */
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.profile-text-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.admin-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: #3070d6;
+    letter-spacing: 0.5px;
+}
+
+.admin-role {
+    font-size: 11px;
+    font-weight: 700;
+    color: #5692e8;
+    margin-top: -2px;
+}
+
+.admin-avatar { font-size: 36px; color: #3070d6; }
+
+/* ==========================================================================
+   4. Dashboard Content Area & Statistic Cards
+   ========================================================================== */
+.dashboard-content {
+    flex: 1;
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* บล็อกจัดแถวกล่องการ์ดตัวเลข 3 ใบ */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px; /* ระยะถ่างระหว่างกล่องสถิติตามแบบ */
+    width: 100%;
+}
+
+.stat-card {
+    border: 2px solid #3070d6; /* เส้นกรอบน้ำเงินหนาชัดเจน */
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    position: relative;
+}
+
+/* ไอคอนสีฟ้าที่ตั้งเด่นอยู่ด้านบนเลขหลักตามแบบตัวใหม่ */
+.card-icon {
+    font-size: 24px;
+    color: #3070d6;
+    margin-bottom: 12px;
+}
+
+.stat-number {
+    font-size: 38px;
+    font-weight: 800;
+    color: #3070d6;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.stat-label {
+    font-size: 16px;
+    font-weight: 700;
+    color: #3070d6;
+}
+
+/* ==========================================================================
+   5. Advanced Tables Layout Design (ขอบมนกั้นคู่ตามภาพ)
+   ========================================================================== */
+.table-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+/* จัดสเปกแถวหัวข้อของกลุ่ม AI Character ให้มีปุ่มลอยทางขวา */
+.table-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.table-section-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #3070d6;
+    letter-spacing: -0.5px;
+}
+
+/* ปุ่มบวกเพิ่มข้อมูลสีเขียวสด (+ Add) ตามแบบโมเดลตัวใหม่ */
+.btn-add-new {
+    background-color: #4caf50; /* สีเขียวสดตระกูลสเปกดีไซน์ */
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.15s;
+}
+
+.btn-add-new:hover {
+    background-color: #3d8b40;
+}
+
+/* โครงการ์ดตารางครอบเส้นขอบมนเหลี่ยมเทาดำ */
+.table-card {
+    width: 100%;
+    border: 1.5px solid #222222;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* หัวตารางขีดเส้นใต้คู่ทึบ */
+.dashboard-table th {
+    padding: 16px 24px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #111111;
+    background-color: #ffffff;
+    border-bottom: 2px solid #222222; /* เส้นดำคั่นใต้หัวข้อ */
+}
+
+/* เนื้อหาในตารางทุกแถวขีดคั่นด้วยเส้นแนวนอนคมชัด */
+.dashboard-table td {
+    padding: 15px 24px;
+    font-size: 15px;
+    vertical-align: middle;
+    border-bottom: 1.5px solid #222222; /* ขีดเส้นใต้แบ่งแถวข้อมูลทุกช่องตามแบบฟิกม่า */
+}
+
+/* แถวข้อมูลล่างสุดเคลียร์เส้นทิ้งเพื่อความสมบูรณ์ของความมน */
+.dashboard-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.actions-column {
+    width: 220px;
+}
+
+.actions-cell {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-right: 24px !important;
+}
+
+/* ปุ่มคำสั่งปฏิบัติการหลังบ้าน */
+.btn-action {
+    padding: 6px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.btn-action:hover {
+    opacity: 0.85;
+}
+
+.btn-update {
+    background-color: #3070d6; /* สีน้ำเงินสว่าง */
+}
+
+.btn-delete {
+    background-color: #e55353; /* สีแดงแสดโทนโมเดิร์น */
+}
+
+/* คลาสระบบเสริมสี */
+.val-blue { color: #3070d6; }
+.font-bold { font-weight: 700; }
+.text-center { text-align: center; }
+
+/* ==========================================================================
+   6. Responsive Layout
+   ========================================================================== */
+@media (max-width: 992px) {
+    .stats-grid { gap: 20px; }
+    .dashboard-content { padding: 25px 20px; gap: 35px; }
+    .table-card { overflow-x: auto; } /* รองรับการสไลด์แนวนอนบนแท็บเล็ตเลี่ยงตารางบีบตัว */
+}
+
+@media (max-width: 768px) {
+    .stats-grid { grid-template-columns: 1fr; gap: 15px; }
+    .main-wrapper.shifted { padding-left: 0; }
+    .logo-admin-group { margin-left: 75px; }
+    .stat-card { min-height: 120px; }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>prepract - Present Script</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="present-style.css">
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 class="history-title">ประวัติการใช้งาน</h3>
+        </div>
+        <div class="history-list">
+            <a href="#" class="history-item"><i class="fa-regular fa-comment"></i> การนำเสนอวิจัย AI</a>
+            <a href="#" class="history-item"><i class="fa-regular fa-comment"></i> เทคนิคการพูดต่อหน้าชุมชน</a>
+            <a href="#" class="history-item"><i class="fa-regular fa-comment"></i> ซ้อมพรีเซนต์งานกลุ่ม</a>
+        </div>
+    </aside>
+
+    <div class="main-wrapper" id="mainWrapper">
+        
+        <header class="top-navbar">
+            <div class="menu-toggle-zone">
+                <button class="btn-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="logo-mini">
+                <span class="logo-text">prepract</span>
+                <div class="logo-badge">
+                    <div class="badge-lines">
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                        <span class="line"></span>
+                    </div>
+                    <div class="badge-tail"></div>
+                </div>
+            </div>
+            
+            <div class="user-profile">
+                <span id="displayUsername" class="user-name">USER</span>
+                <i class="fa-regular fa-circle-user user-avatar"></i>
+            </div>
+        </header>
+
+        <main class="form-content-zone">
+            <form class="script-form">
+                
+                <h2 class="section-title">Present Script</h2>
+
+                <div class="form-group">
+                    <label class="form-label">File :</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="fileInput" class="input-file-hidden">
+                        <label for="fileInput" class="custom-file-label" id="fileLabel">
+                            <span class="placeholder-text">Choose your presentation file...</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Script :</label>
+                    <textarea class="textarea-script" rows="15" placeholder="Type your speech or presentation script here..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-next">NEXT</button>
+
+            </form>
+        </main>
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

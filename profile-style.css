@@ -1,0 +1,274 @@
+/* ==========================================================================
+   1. Reset & Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. Sidebar Design (แถบประวัติฝั่งซ้าย)
+   ========================================================================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100vh;
+    background-color: #8bbaff;
+    color: #ffffff;
+    z-index: 999;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 80px 10px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar.active { left: 0; }
+
+.history-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    overflow-x: hidden; 
+    max-height: calc(100vh - 140px);
+    padding-right: 8px; 
+}
+
+.history-list::-webkit-scrollbar { width: 6px; }
+.history-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.4); border-radius: 10px; }
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+}
+
+.history-item:hover { background-color: rgba(255, 255, 255, 0.15); }
+
+/* ==========================================================================
+   3. Main Wrapper & Navbar Top
+   ========================================================================== */
+.main-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: padding-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-wrapper.shifted { padding-left: 260px; }
+
+.top-navbar {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-right: 40px;
+    border-bottom: 1.5px solid #e1e4e6;
+}
+
+.menu-toggle-zone {
+    width: 65px;
+    height: 100%;
+    background-color: #8bbaff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+}
+
+.btn-toggle {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 28px;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+.logo-mini {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    margin-left: 85px;
+}
+
+.logo-text { font-size: 38px; font-weight: 800; color: #3b7ddd; letter-spacing: -1.5px; line-height: 1; }
+.logo-badge { position: relative; width: 32px; height: 24px; background-color: #3b7ddd; border-radius: 5px; margin-left: 2px; margin-top: -6px; transform: skew(-8deg) rotate(4deg); }
+.badge-lines { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 5px 6px; }
+.line { display: block; width: 100%; height: 2px; background-color: #ffffff; }
+.badge-tail { position: absolute; bottom: -5px; left: 5px; width: 0; height: 0; border-style: solid; border-width: 0 7px 7px 0; border-color: transparent #3b7ddd transparent transparent; transform: rotate(-5deg); }
+
+/* ปุ่มเกียร์ตั้งค่ามุมขวาบน */
+.settings-zone {
+    margin-left: auto;
+}
+
+.btn-settings {
+    background: none;
+    border: none;
+    color: #3b7ddd;
+    font-size: 26px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.btn-settings:hover { transform: rotate(30deg); }
+
+/* ==========================================================================
+   4. Profile Layout Design (จัดรูปแบบหน้ากึ่งกลางและตารางแถวข้อมูล)
+   ========================================================================== */
+.profile-content-zone {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 40px;
+}
+
+.profile-container {
+    width: 100%;
+    max-width: 820px; /* คุมระนาบความกว้างให้ตรงตามรูปภาพฟิกม่า */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ส่วนหัว: อวตารวงกลมขนาดใหญ่ */
+.profile-avatar-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.avatar-circle {
+    font-size: 110px; /* ขนาดไอคอนรูปโปรไฟล์ใหญ่เด่นกลางหน้าจอ */
+    color: #3b7ddd;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.profile-username-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #3b7ddd;
+}
+
+/* การ์ดตารางครอบคลุมข้อมูลทั้งหมด ขอบมนสีดำเส้นบางเรียบหรู */
+.info-list-card {
+    width: 100%;
+    border: 1.5px solid #222222;
+    border-radius: 16px;
+    background-color: #ffffff;
+    overflow: hidden; /* ป้องกันเนื้อหาแถวแรกและแถวท้ายทับส่วนโค้งมน */
+}
+
+/* รูปแบบแถวรายการแต่ละช่อง */
+.info-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 1.5px solid #e1e4e6; /* เส้นขีดแบ่งแต่ละหัวข้อด้านใต้ */
+    background-color: #ffffff;
+}
+
+/* แถวสุดท้ายไม่ต้องขีดเส้นใต้ */
+.info-row:last-child {
+    border-bottom: none;
+}
+
+/* จัดกลุ่มไอคอนกับข้อความฝั่งซ้ายของแถว */
+.info-label-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.row-icon {
+    font-size: 24px;
+    color: #6c757d; /* สีเทามาตรฐานสำหรับไอคอนทั่วไป */
+    width: 28px;
+    text-align: center;
+}
+
+.row-label {
+    font-size: 16px;
+    font-weight: 700;
+    color: #6c757d;
+}
+
+/* ค่าตัวหนังสือข้อมูลฝั่งขวา */
+.row-value {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* คลาสลิ้งก์ที่กดคลิกได้ (Change password และ Logout) */
+.clickable-row {
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+.clickable-row:hover {
+    background-color: #f8f9fa;
+}
+
+/* 🎨 รหัสสีพิเศษคุมธีม (น้ำเงินสว่าง / แดง) ตามแบบรูปเป๊ะๆ */
+.val-blue, .label-blue, .icon-blue {
+    color: #3070d6; /* สีน้ำเงินสว่างฟิกม่า */
+}
+
+.label-red, .icon-red {
+    color: #dc3545; /* สีแดงแจ้งเตือน */
+}
+
+.arrow-icon {
+    font-size: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-wrapper.shifted { padding-left: 0; }
+    .profile-content-zone { padding: 15px; }
+    .logo-mini { margin-left: 75px; }
+    .info-row { padding: 16px 18px; }
+    .avatar-circle { font-size: 90px; }
+}

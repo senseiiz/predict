@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>prepract</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-text">prepract</span>
+            <div class="logo-badge">
+                <div class="badge-lines">
+                    <span class="line"></span>
+                    <span class="line"></span>
+                    <span class="line"></span>
+                    <span class="line"></span>
+                </div>
+                <div class="badge-tail"></div>
+            </div>
+        </div>
+        <div class="nav-buttons">
+            <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+            <!-- <a href="/myfriend">My lovely friend List</a> -->
+            <button class="btn-signup" onclick="window.location.href='signUp.html'">Sign up</button>
+        </div>
+
+    </header>
+
+    <main class="main-container-header">
+        <h1 class="main-title">Get ready for your presentation !</h1>
+        <p class="subtitle">We are here for you</p>
+    </main>
+
+    <main class="main-container">
+
+        <section class="content-left">
+
+            <button class="btn-contact">Member</button>
+
+            <div class="graphic-group">
+                <div class="speech-bubble">
+                    <span>we did it</span>
+                </div>
+                <div class="user-icon-container">
+                    <i class="fa-regular fa-user user-icon"></i>
+                    <i class="fa-solid fa-microphone mic-icon"></i>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-right">
+            <div class="image-wrapper">
+                <img src="prepactPage.jpg" alt="Presentation Stage" class="presentation-img">
+            </div>
+        </section>
+
+    </main>
+
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 class="modal-title">Member: </h2>
+            <hr class="modal-divider">
+
+            <div class="team-container">
+                <div class="member-card">
+                    <img src="eye.png" alt="Member 1" class="member-img">
+                    <p class="member-name">นาวสาวเกสรา เล็กขาว</p>
+                    <p class="member-id">รหัสนักศึกษา: 68130501004</p>
+                </div>
+                <div class="member-card">
+                    <img src="sensei.png" alt="Member 2" class="member-img">
+                    <p class="member-name">นางสาวลฎาภา นาเหนือ</p>
+                    <p class="member-id">รหัสนักศึกษา: 68130501020</p>
+                </div>
+                <div class="member-card">
+                    <img src="panwas.png" alt="Member 3" class="member-img">
+                    <p class="member-name">นาวสาววาสนา ด้วงพวง</p>
+                    <p class="member-id">รหัสนักศึกษา: 68130501021</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
+

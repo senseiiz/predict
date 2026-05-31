@@ -1,0 +1,334 @@
+/* ==========================================================================
+   1. Reset & Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. Sidebar Design (แถบประวัติสีฟ้าด้านซ้ายสไลด์เลื่อนขึ้นลงได้)
+   ========================================================================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100vh;
+    background-color: #8bbaff;
+    color: #ffffff;
+    z-index: 999;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 80px 10px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.history-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    overflow-x: hidden; 
+    max-height: calc(100vh - 140px);
+    padding-right: 8px; 
+}
+
+/* ตกแต่งแถบเลื่อน Scrollbar ของแถบประวัติ */
+.history-list::-webkit-scrollbar { width: 6px; }
+.history-list::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+.history-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.4); border-radius: 10px; }
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+}
+
+.history-item:hover { background-color: rgba(255, 255, 255, 0.15); }
+
+/* ==========================================================================
+   3. Main Wrapper & Navbar Top
+   ========================================================================== */
+.main-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: padding-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-wrapper.shifted {
+    padding-left: 260px;
+}
+
+.top-navbar {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-right: 40px;
+}
+
+.menu-toggle-zone {
+    width: 65px;
+    height: 100%;
+    background-color: #8bbaff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+}
+
+.btn-toggle {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 28px;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+.logo-mini {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    margin-left: 85px;
+    user-select: none;
+}
+
+.logo-text {
+    font-size: 38px;
+    font-weight: 800;
+    color: #3b7ddd;
+    letter-spacing: -1.5px;
+    line-height: 1;
+}
+
+.logo-badge {
+    position: relative;
+    width: 32px;
+    height: 24px;
+    background-color: #3b7ddd;
+    border-radius: 5px;
+    margin-left: 2px;
+    margin-top: -6px;
+    transform: skew(-8deg) rotate(4deg);
+}
+
+.badge-lines {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 5px 6px;
+}
+
+.line { display: block; width: 100%; height: 2px; background-color: #ffffff; }
+
+.badge-tail {
+    position: absolute;
+    bottom: -5px;
+    left: 5px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 7px 7px 0;
+    border-color: transparent #3b7ddd transparent transparent;
+    transform: rotate(-5deg);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.user-name { font-size: 16px; font-weight: 700; color: #4b86e4; letter-spacing: 0.5px; }
+.user-avatar { font-size: 36px; color: #3b7ddd; }
+
+/* ==========================================================================
+   4. Form Block Layout (ส่วนดีไซน์สเปกช่องอัปโหลดและสคริปต์)
+   ========================================================================== */
+.form-content-zone {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    padding-bottom: 60px;
+}
+
+.script-form {
+    width: 100%;
+    max-width: 760px; /* ขนาดความกว้างสมดุลเท่าหน้าเลือก level เป๊ะ */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.section-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #222222;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.form-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.form-label {
+    font-size: 20px;
+    font-weight: 800;
+    color: #222222;
+    margin-bottom: 12px;
+}
+
+/* จัดสไตล์ช่อง File (ทำเป็น Custom เพื่อซ่อนดีไซน์เชยๆ ของเบราว์เซอร์) */
+.file-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.input-file-hidden {
+    display: none; /* ซ่อนช่องอัปโหลดมาตรฐาน */
+}
+
+/* หน้าตากล่องอัปโหลดไฟล์สีน้ำเงินฟ้านมตามรูปภาพของคุณ */
+.custom-file-label {
+    display: block;
+    width: 100%;
+    padding: 22px 25px;
+    background-color: #ffffff;
+    border: 3px solid #3b7ddd; /* ขอบน้ำเงินฟ้าเด่นตามรูป */
+    border-radius: 18px;       /* มน 18px เท่ากันทั้งหมด */
+    font-size: 16px;
+    font-weight: 600;
+    color: #333333;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    min-height: 70px;
+}
+
+.custom-file-label:hover {
+    background-color: #f4f8ff;
+}
+
+/* ข้อความตัวใบ้สีจางข้างใน */
+.placeholder-text {
+    color: #aaaaaa;
+    font-weight: 500;
+}
+
+/* ช่องพิมพ์ Script ขอบหนาสีดำมน */
+.textarea-script {
+    width: 100%;
+    padding: 22px 25px;
+    border: 3px solid #222222; /* ขอบหนาเข้มสีดำเทาตามรูปเป๊ะ */
+    border-radius: 18px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333333;
+    outline: none;
+    resize: none; /* ล็อกกรอบไม่ให้ผู้ใช้ลากขยายเล่นจนเบี้ยว */
+    background-color: #ffffff;
+}
+
+.textarea-script::placeholder {
+    color: #cccccc;
+    font-weight: 400;
+}
+
+/* ปุ่ม NEXT ชาร์โคลเข้มด้านล่าง */
+.btn-next {
+    width: 190px;
+    padding: 12px 0;
+    background-color: #2f3441; /* สีชาร์โคลโทนสุภาพของปุ่มระบบ */
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s;
+}
+
+.btn-next:hover {
+    background-color: #212530;
+}
+
+/* Responsive สัดส่วนหน้าจออุปกรณ์เคลื่อนที่ */
+@media (max-width: 992px) {
+    .form-content-zone { padding: 30px 40px; }
+    .custom-file-label, .textarea-script { padding: 18px 22px; }
+}
+
+@media (max-width: 768px) {
+    .main-wrapper { padding-left: 0; }
+    .main-wrapper.shifted { padding-left: 0; }
+    .form-content-zone { padding: 20px 15px; }
+    .logo-mini { margin-left: 75px; }
+    .custom-file-label, .textarea-script { padding: 15px 18px; font-size: 15px; border-radius: 12px; }
+    .textarea-script { min-height: 200px; }
+    .section-title { font-size: 22px; }
+    .form-label { font-size: 14px; }
+}
+
+@media (max-width: 480px) {
+    .form-content-zone { padding: 15px 10px; }
+    .custom-file-label { padding: 15px; min-height: 60px; font-size: 14px; }
+    .textarea-script { padding: 12px 15px; font-size: 14px; min-height: 180px; border-radius: 10px; border-width: 2px; }
+    .section-title { font-size: 20px; }
+    .btn-next { width: 100%; font-size: 16px; }
+    .file-input-wrapper { margin-bottom: 15px; }
+}
